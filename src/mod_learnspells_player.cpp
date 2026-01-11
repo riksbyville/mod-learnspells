@@ -26,7 +26,6 @@ void LearnSpells::LearnAllSpells(Player* player)
         return;
 
     LearnClassSpells(player);
-    LearnTalentRanks(player);
     LearnProficiencies(player);
     LearnMounts(player);
     AddTotems(player);
@@ -53,19 +52,6 @@ void LearnSpells::LearnClassSpells(Player* player)
                             if (!player->HasSpell(spell.spellId))
                                 player->learnSpell(spell.spellId);
     }
-}
-
-void LearnSpells::LearnTalentRanks(Player* player)
-{
-    if (!EnableTalentRanks)
-        return;
-
-    for (auto& spell : SpellsList[TYPE_TALENTS])
-        if (spell.classId == player->getClass())
-            if (player->GetLevel() >= spell.requiredLevel)
-                if (player->HasSpell(spell.requiredSpellId))
-                    if (!player->HasSpell(spell.spellId))
-                        player->learnSpell(spell.spellId);
 }
 
 void LearnSpells::LearnProficiencies(Player* player)

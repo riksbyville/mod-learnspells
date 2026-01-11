@@ -6,10 +6,9 @@
 enum SpellType
 {
     TYPE_CLASS                  = 0,
-    TYPE_TALENTS                = 1,
-    TYPE_PROFICIENCIES          = 2,
-    TYPE_MOUNTS                 = 3,
-    TYPE_MAX                    = 4
+    TYPE_PROFICIENCIES          = 1,
+    TYPE_MOUNTS                 = 2,
+    TYPE_MAX                    = 3
 };
 
 enum SpellColumn
@@ -60,7 +59,6 @@ public:
 private:
     bool EnableGamemasters;
     bool EnableClassSpells;
-    bool EnableTalentRanks;
     bool EnableProficiencies;
     bool EnableFromQuests;
     bool EnableApprenticeRiding;
@@ -71,7 +69,6 @@ private:
 
     void LearnAllSpells(Player* /*player*/);
     void LearnClassSpells(Player* /*player*/);
-    void LearnTalentRanks(Player* /*player*/);
     void LearnProficiencies(Player* /*player*/);
     void LearnMounts(Player* /*player*/);
     void AddTotems(Player* /*player*/);

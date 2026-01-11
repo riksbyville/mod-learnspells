@@ -6,9 +6,6 @@ LearnSpells.Gamemasters = 0
 # Learn class-specific spells
 LearnSpells.ClassSpells = 1
 
-# Learn ranks of known talents
-LearnSpells.TalentRanks = 1
-
 # Learn weapon and defense skills
 LearnSpells.Proficiencies = 1
 
