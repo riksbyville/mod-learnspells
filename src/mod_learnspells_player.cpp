@@ -36,21 +36,25 @@ void LearnSpells::LearnClassSpells(Player* player)
     if (!EnableClassSpells && !EnableFromQuests)
         return;
 
-    for (auto& spell : SpellsList[TYPE_CLASS])
+    std::vector<std::vector<int>> spells = GetClassSpells(player->getClass());
+
+    if (spells.empty())
+        return;
+
+    for (auto& spell : spells)
     {
-        if (spell.requiresQuest == 0 && !EnableClassSpells)
+        if (spell[CLASS_REQUIRES_QUEST] == 0 && !EnableClassSpells)
             continue;
 
-        if (spell.requiresQuest == 1 && !EnableFromQuests)
+        if (spell[CLASS_REQUIRES_QUEST] == 1 && !EnableFromQuests)
             continue;
 
-        if (spell.raceId == -1 || spell.raceId == player->getRace())
-            if (spell.classId == player->getClass())
-                if (spell.teamId == -1 || spell.teamId == player->GetTeamId())
-                    if (player->GetLevel() >= spell.requiredLevel)
-                        if (spell.requiredSpellId == -1 || player->HasSpell(spell.requiredSpellId))
-                            if (!player->HasSpell(spell.spellId))
-                                player->learnSpell(spell.spellId);
+        if (spell[CLASS_TEAM_ID] == -1 || spell[CLASS_TEAM_ID] == player->GetTeamId())
+            if (player->GetLevel() >= spell[CLASS_REQUIRED_LEVEL])
+                if (spell[CLASS_REQUIRED_SPELL_ID_1] == -1 || player->HasSpell(spell[CLASS_REQUIRED_SPELL_ID_1]))
+                    if (spell[CLASS_REQUIRED_SPELL_ID_2] == -1 || player->HasSpell(spell[CLASS_REQUIRED_SPELL_ID_2]))
+                        if (!player->HasSpell(spell[CLASS_SPELL_ID]))
+                            player->learnSpell(spell[CLASS_SPELL_ID]);
     }
 }
 
@@ -59,11 +63,15 @@ void LearnSpells::LearnProficiencies(Player* player)
     if (!EnableProficiencies)
         return;
 
-    for (auto& spell : SpellsList[TYPE_PROFICIENCIES])
-        if (spell.classId == player->getClass())
-            if (player->GetLevel() >= spell.requiredLevel)
-                if (!player->HasSpell(spell.spellId))
-                    player->learnSpell(spell.spellId);
+    std::vector<std::vector<int>> spells = GetProficiencies(player->getClass());
+
+    if (spells.empty())
+        return;
+
+    for (auto& spell : spells)
+        if (player->GetLevel() >= spell[PROFICIENCIES_REQUIRED_LEVEL])
+            if (!player->HasSpell(spell[PROFICIENCIES_SPELL_ID]))
+                player->learnSpell(spell[PROFICIENCIES_SPELL_ID]);
 }
 
 void LearnSpells::LearnMounts(Player* player)
@@ -71,23 +79,28 @@ void LearnSpells::LearnMounts(Player* player)
     if (!EnableApprenticeRiding && !EnableJourneymanRiding && !EnableExpertRiding && !EnableArtisanRiding && !EnableColdWeatherFlying)
         return;
 
-    for (auto& spell : SpellsList[TYPE_MOUNTS])
+    std::vector<std::vector<int>> spells = GetMounts(player->getRace());
+
+    if (spells.empty())
+        return;
+
+    for (auto& spell : spells)
     {
-        if (((spell.spellId == SPELL_APPRENTICE_RIDING || spell.requiredSpellId == SPELL_APPRENTICE_RIDING) && !EnableApprenticeRiding) ||
-            ((spell.spellId == SPELL_JOURNEYMAN_RIDING || spell.requiredSpellId == SPELL_JOURNEYMAN_RIDING) && !EnableJourneymanRiding) ||
-            ((spell.spellId == SPELL_EXPERT_RIDING || spell.requiredSpellId == SPELL_EXPERT_RIDING) && !EnableExpertRiding) ||
-            ((spell.spellId == SPELL_ARTISAN_RIDING || spell.requiredSpellId == SPELL_ARTISAN_RIDING) && !EnableArtisanRiding) ||
-            (spell.spellId == SPELL_COLD_WEATHER_FLYING && !EnableColdWeatherFlying) ||
-            (spell.requiresQuest == 1 && !EnableFromQuests))
+        if (((spell[MOUNT_SPELL_ID] == SPELL_APPRENTICE_RIDING || spell[MOUNT_REQUIRED_SPELL_ID] == SPELL_APPRENTICE_RIDING) && !EnableApprenticeRiding) ||
+            ((spell[MOUNT_SPELL_ID] == SPELL_JOURNEYMAN_RIDING || spell[MOUNT_REQUIRED_SPELL_ID] == SPELL_JOURNEYMAN_RIDING) && !EnableJourneymanRiding) ||
+            ((spell[MOUNT_SPELL_ID] == SPELL_EXPERT_RIDING || spell[MOUNT_REQUIRED_SPELL_ID] == SPELL_EXPERT_RIDING) && !EnableExpertRiding) ||
+            ((spell[MOUNT_SPELL_ID] == SPELL_ARTISAN_RIDING || spell[MOUNT_REQUIRED_SPELL_ID] == SPELL_ARTISAN_RIDING) && !EnableArtisanRiding) ||
+            (spell[MOUNT_SPELL_ID] == SPELL_COLD_WEATHER_FLYING && !EnableColdWeatherFlying) ||
+            (spell[MOUNT_REQUIRES_QUEST] == 1 && !EnableFromQuests))
             continue;
 
-        if (spell.raceId == -1 || spell.raceId == player->getRace())
-            if (spell.classId == -1 || spell.classId == player->getClass())
-                if (spell.teamId == -1 || spell.teamId == player->GetTeamId())
-                    if (spell.requiredSpellId == -1 || player->HasSpell(spell.requiredSpellId))
-                        if (player->GetLevel() >= spell.requiredLevel)
-                            if (!player->HasSpell(spell.spellId))
-                                player->learnSpell(spell.spellId);
+        if (spell[MOUNT_REQUIRED_TEAM] == -1 || spell[MOUNT_REQUIRED_TEAM] == player->GetTeamId())
+            if (spell[MOUNT_REQUIRED_RACE] == -1 || spell[MOUNT_REQUIRED_RACE] == player->getRace())
+                if (spell[MOUNT_REQUIRED_CLASS] == -1 || spell[MOUNT_REQUIRED_CLASS] == player->getClass())
+                        if (spell[MOUNT_REQUIRED_SPELL_ID] == -1 || player->HasSpell(spell[MOUNT_REQUIRED_SPELL_ID]))
+                            if (player->GetLevel() >= spell[MOUNT_REQUIRED_LEVEL])
+                                if (!player->HasSpell(spell[MOUNT_SPELL_ID]))
+                                    player->learnSpell(spell[MOUNT_SPELL_ID]);
     }
 }
 
