@@ -916,75 +916,75 @@ std::vector<std::vector<int>> LearnSpells::GetClassSpells(uint8 classId)
         break;
     case CLASS_DEATH_KNIGHT:
         spells = {
-            { 45462, -1, -1, 55, -1, 0 }, // Plague Strike (Rank 1)
-            { 45477, -1, -1, 55, -1, 0 }, // Icy Touch (Rank 1)
-            { 45902, -1, -1, 55, -1, 0 }, // Blood Strike (Rank 1)
-            { 47541, -1, -1, 55, -1, 0 }, // Death Coil (Rank 1)
-            { 48266, -1, -1, 55, -1, 0 }, // Blood Presence
-            { 49576, -1, -1, 55, -1, 0 }, // Death Grip
-            { 50977, -1, -1, 55, -1, 0 }, // Death Gate
-            { 53323, -1, -1, 55, -1, 0 }, // Rune of Swordshattering
-            { 53331, -1, -1, 55, -1, 0 }, // Rune of Lichbane
-            { 53342, -1, -1, 55, -1, 0 }, // Rune of Spellshattering
-            { 53344, -1, -1, 55, -1, 0 }, // Rune of the Fallen Crusader
-            { 54446, -1, -1, 55, -1, 0 }, // Rune of Swordbreaking
-            { 54447, -1, -1, 55, -1, 0 }, // Rune of Spellbreaking
-            { 62158, -1, -1, 55, -1, 0 }, // Rune of the Stoneskin Gargoyle
-            { 70164, -1, -1, 55, -1, 0 }, // Rune of the Nerubian Carapace
-            { 46584, -1, -1, 56, -1, 0 }, // Raise Dead
-            { 49998, -1, -1, 56, -1, 0 }, // Death Strike (Rank 1)
-            { 50842, -1, -1, 56, -1, 0 }, // Pestilence
-            { 47528, -1, -1, 57, -1, 0 }, // Mind Freeze
-            { 48263, -1, -1, 57, -1, 0 }, // Frost Presence
-            { 45524, -1, -1, 58, -1, 0 }, // Chains of Ice
-            { 48721, -1, -1, 58, -1, 0 }, // Blood Boil (Rank 1)
-            { 47476, -1, -1, 59, -1, 0 }, // Strangulate
-            { 49926, -1, -1, 59, 45902, 0 }, // Blood Strike (Rank 2)
-            { 43265, -1, -1, 60, -1, 0 }, // Death and Decay (Rank 1)
-            { 49917, -1, -1, 60, 45462, 0 }, // Plague Strike (Rank 2)
-            { 3714, -1, -1, 61, -1, 0 }, // Path of Frost
-            { 49020, -1, -1, 61, -1, 0 }, // Obliterate (Rank 1)
-            { 49896, -1, -1, 61, 45477, 0 }, // Icy Touch (Rank 2)
-            { 48792, -1, -1, 62, -1, 0 }, // Icebound Fortitude
-            { 49892, -1, -1, 62, 47541, 0 }, // Death Coil (Rank 2)
-            { 49999, -1, -1, 63, 49998, 0 }, // Death Strike (Rank 2)
-            { 45529, -1, -1, 64, -1, 0 }, // Blood Tap
-            { 49927, -1, -1, 64, 49926, 0 }, // Blood Strike (Rank 3)
-            { 49918, -1, -1, 65, 49917, 0 }, // Plague Strike (Rank 3)
-            { 56222, -1, -1, 65, -1, 0 }, // Dark Command
-            { 57330, -1, -1, 65, -1, 0 }, // Horn of Winter (Rank 1)
-            { 48743, -1, -1, 66, -1, 0 }, // Death Pact
-            { 49939, -1, -1, 66, 48721, 0 }, // Blood Boil (Rank 2)
-            { 49903, -1, -1, 67, 49896, 0 }, // Icy Touch (Rank 3)
-            { 49936, -1, -1, 67, 43265, 0 }, // Death and Decay (Rank 2)
-            { 51423, -1, -1, 67, 49020, 0 }, // Obliterate (Rank 2)
-            { 56815, -1, -1, 67, -1, 0 }, // Rune Strike
-            { 48707, -1, -1, 68, -1, 0 }, // Anti-Magic Shell
-            { 49893, -1, -1, 68, 49892, 0 }, // Death Coil (Rank 3)
-            { 49928, -1, -1, 69, 49927, 0 }, // Blood Strike (Rank 4)
-            { 45463, -1, -1, 70, 49999, 0 }, // Death Strike (Rank 3)
-            { 48265, -1, -1, 70, -1, 0 }, // Unholy Presence
-            { 49919, -1, -1, 70, 49918, 0 }, // Plague Strike (Rank 4)
-            { 49940, -1, -1, 72, 49939, 0 }, // Blood Boil (Rank 3)
-            { 61999, -1, -1, 72, -1, 0 }, // Raise Ally
-            { 49904, -1, -1, 73, 49903, 0 }, // Icy Touch (Rank 4)
-            { 49937, -1, -1, 73, 49936, 0 }, // Death and Decay (Rank 3)
-            { 51424, -1, -1, 73, 51423, 0 }, // Obliterate (Rank 3)
-            { 49929, -1, -1, 74, 49928, 0 }, // Blood Strike (Rank 5)
-            { 47568, -1, -1, 75, -1, 0 }, // Empower Rune Weapon
-            { 49920, -1, -1, 75, 49919, 0 }, // Plague Strike (Rank 5)
-            { 49923, -1, -1, 75, 45463, 0 }, // Death Strike (Rank 4)
-            { 57623, -1, -1, 75, 57330, 0 }, // Horn of Winter (Rank 2)
-            { 49894, -1, -1, 76, 49893, 0 }, // Death Coil (Rank 4)
-            { 49909, -1, -1, 78, 49904, 0 }, // Icy Touch (Rank 5)
-            { 49941, -1, -1, 78, 49940, 0 }, // Blood Boil (Rank 4)
-            { 51425, -1, -1, 79, 51424, 0 }, // Obliterate (Rank 4)
-            { 42650, -1, -1, 80, -1, 0 }, // Army of the Dead
-            { 49895, -1, -1, 80, 49894, 0 }, // Death Coil (Rank 5)
-            { 49921, -1, -1, 80, 49920, 0 }, // Plague Strike (Rank 6)
-            { 49924, -1, -1, 80, 49923, 0 }, // Death Strike (Rank 5)
-            { 49930, -1, -1, 80, 49929, 0 }, // Blood Strike (Rank 6)
-            { 49938, -1, -1, 80, 49937, 0 } // Death and Decay (Rank 4)
+            { 45462, -1, 55, -1, -1, 0 }, // Plague Strike (Rank 1)
+            { 45477, -1, 55, -1, -1, 0 }, // Icy Touch (Rank 1)
+            { 45902, -1, 55, -1, -1, 0 }, // Blood Strike (Rank 1)
+            { 47541, -1, 55, -1, -1, 0 }, // Death Coil (Rank 1)
+            { 48266, -1, 55, -1, -1, 0 }, // Blood Presence
+            { 49576, -1, 55, -1, -1, 0 }, // Death Grip
+            { 50977, -1, 55, -1, -1, 0 }, // Death Gate
+            { 53323, -1, 55, -1, -1, 0 }, // Rune of Swordshattering
+            { 53331, -1, 55, -1, -1, 0 }, // Rune of Lichbane
+            { 53342, -1, 55, -1, -1, 0 }, // Rune of Spellshattering
+            { 53344, -1, 55, -1, -1, 0 }, // Rune of the Fallen Crusader
+            { 54446, -1, 55, -1, -1, 0 }, // Rune of Swordbreaking
+            { 54447, -1, 55, -1, -1, 0 }, // Rune of Spellbreaking
+            { 62158, -1, 55, -1, -1, 0 }, // Rune of the Stoneskin Gargoyle
+            { 70164, -1, 55, -1, -1, 0 }, // Rune of the Nerubian Carapace
+            { 46584, -1, 56, -1, -1, 0 }, // Raise Dead
+            { 49998, -1, 56, -1, -1, 0 }, // Death Strike (Rank 1)
+            { 50842, -1, 56, -1, -1, 0 }, // Pestilence
+            { 47528, -1, 57, -1, -1, 0 }, // Mind Freeze
+            { 48263, -1, 57, -1, -1, 0 }, // Frost Presence
+            { 45524, -1, 58, -1, -1, 0 }, // Chains of Ice
+            { 48721, -1, 58, -1, -1, 0 }, // Blood Boil (Rank 1)
+            { 47476, -1, 59, -1, -1, 0 }, // Strangulate
+            { 49926, -1, 59, 45902, -1, 0 }, // Blood Strike (Rank 2)
+            { 43265, -1, 60, -1, -1, 0 }, // Death and Decay (Rank 1)
+            { 49917, -1, 60, 45462, -1, 0 }, // Plague Strike (Rank 2)
+            { 3714, -1, 61, -1, -1, 0 }, // Path of Frost
+            { 49020, -1, 61, -1, -1, 0 }, // Obliterate (Rank 1)
+            { 49896, -1, 61, 45477, -1, 0 }, // Icy Touch (Rank 2)
+            { 48792, -1, 62, -1, -1, 0 }, // Icebound Fortitude
+            { 49892, -1, 62, 47541, -1, 0 }, // Death Coil (Rank 2)
+            { 49999, -1, 63, 49998, -1, 0 }, // Death Strike (Rank 2)
+            { 45529, -1, 64, -1, -1, 0 }, // Blood Tap
+            { 49927, -1, 64, 49926, -1, 0 }, // Blood Strike (Rank 3)
+            { 49918, -1, 65, 49917, -1, 0 }, // Plague Strike (Rank 3)
+            { 56222, -1, 65, -1, -1, 0 }, // Dark Command
+            { 57330, -1, 65, -1, -1, 0 }, // Horn of Winter (Rank 1)
+            { 48743, -1, 66, -1, -1, 0 }, // Death Pact
+            { 49939, -1, 66, 48721, -1, 0 }, // Blood Boil (Rank 2)
+            { 49903, -1, 67, 49896, -1, 0 }, // Icy Touch (Rank 3)
+            { 49936, -1, 67, 43265, -1, 0 }, // Death and Decay (Rank 2)
+            { 51423, -1, 67, 49020, -1, 0 }, // Obliterate (Rank 2)
+            { 56815, -1, 67, -1, -1, 0 }, // Rune Strike
+            { 48707, -1, 68, -1, -1, 0 }, // Anti-Magic Shell
+            { 49893, -1, 68, 49892, -1, 0 }, // Death Coil (Rank 3)
+            { 49928, -1, 69, 49927, -1, 0 }, // Blood Strike (Rank 4)
+            { 45463, -1, 70, 49999, -1, 0 }, // Death Strike (Rank 3)
+            { 48265, -1, 70, -1, -1, 0 }, // Unholy Presence
+            { 49919, -1, 70, 49918, -1, 0 }, // Plague Strike (Rank 4)
+            { 49940, -1, 72, 49939, -1, 0 }, // Blood Boil (Rank 3)
+            { 61999, -1, 72, -1, -1, 0 }, // Raise Ally
+            { 49904, -1, 73, 49903, -1, 0 }, // Icy Touch (Rank 4)
+            { 49937, -1, 73, 49936, -1, 0 }, // Death and Decay (Rank 3)
+            { 51424, -1, 73, 51423, -1, 0 }, // Obliterate (Rank 3)
+            { 49929, -1, 74, 49928, -1, 0 }, // Blood Strike (Rank 5)
+            { 47568, -1, 75, -1, -1, 0 }, // Empower Rune Weapon
+            { 49920, -1, 75, 49919, -1, 0 }, // Plague Strike (Rank 5)
+            { 49923, -1, 75, 45463, -1, 0 }, // Death Strike (Rank 4)
+            { 57623, -1, 75, 57330, -1, 0 }, // Horn of Winter (Rank 2)
+            { 49894, -1, 76, 49893, -1, 0 }, // Death Coil (Rank 4)
+            { 49909, -1, 78, 49904, -1, 0 }, // Icy Touch (Rank 5)
+            { 49941, -1, 78, 49940, -1, 0 }, // Blood Boil (Rank 4)
+            { 51425, -1, 79, 51424, -1, 0 }, // Obliterate (Rank 4)
+            { 42650, -1, 80, -1, -1, 0 }, // Army of the Dead
+            { 49895, -1, 80, 49894, -1, 0 }, // Death Coil (Rank 5)
+            { 49921, -1, 80, 49920, -1, 0 }, // Plague Strike (Rank 6)
+            { 49924, -1, 80, 49923, -1, 0 }, // Death Strike (Rank 5)
+            { 49930, -1, 80, 49929, -1, 0 }, // Blood Strike (Rank 6)
+            { 49938, -1, 80, 49937, -1, 0 } // Death and Decay (Rank 4)
         };
         break;
     case CLASS_SHAMAN:
