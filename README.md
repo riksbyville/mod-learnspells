@@ -1,3 +1,12 @@
+# mod-learnspells
+
+This repository is a preservation mirror of the former `noisiver/mod-learnspells`
+AzerothCore module. The original GitHub repository became unavailable, so this
+copy was restored from an existing local checkout at commit `ac1f4f9`.
+
+The original project license is preserved in `LICENSE` and remains GNU AGPL-3.0.
+Historical commit authorship has not been rewritten.
+
 # Features
 The module will give players new spells when leveling up or when entering the world.
 
